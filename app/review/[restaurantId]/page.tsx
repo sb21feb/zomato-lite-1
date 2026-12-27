@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 const Star = ({ value, selected, onClick }: { value: number; selected: boolean; onClick: () => void }) => (
   <button
@@ -78,10 +79,10 @@ export default function ReviewPage({ params }: { params: Promise<{ restaurantId:
   return (
     <main className="min-h-screen bg-[#fbfaf7] text-[#1a1a1a] font-sans antialiased">
       <div className="max-w-[560px] mx-auto px-6 py-12">
-        <nav className="mb-8">
-          <a href="/" className="text-[13px] text-[#666] hover:text-[#000]">
-            &larr; Back
-          </a>
+        <nav className="mb-10">
+          <Link href="/" className="text-[13px] text-[#666] hover:text-[#000]">
+            &larr; Back to all restaurants
+          </Link>
         </nav>
         <h1 className="text-[30px] font-medium leading-tight mb-2">Write a review</h1>
         <p className="text-[18px] text-[#666] mb-8">{restaurantName}</p>

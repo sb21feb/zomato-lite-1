@@ -68,24 +68,23 @@ export default function RestaurantPage({ params }: { params: Promise<{ id: strin
   return (
     <main className="min-h-screen bg-[#fbfaf7] text-[#1a1a1a] font-sans antialiased">
       <div className="max-w-[560px] mx-auto px-6 py-12">
-        <nav className="mb-8">
+        <nav className="mb-10">
           <Link href="/" className="text-[13px] text-[#666] hover:text-[#000]">
-            &larr; Back
+            &larr; Back to all restaurants
           </Link>
         </nav>
 
-        <h1 className="text-[30px] font-medium leading-tight mb-1">{data.name}</h1>
-        <p className="text-[16px] text-[#666] mb-8">{data.cuisine} · {data.area}</p>
-
-        <div className="mb-8">
-          <div className="flex items-baseline gap-2 mb-2">
+        <div className="p-6 rounded border border-[#cbd5e1] bg-white mb-10">
+          <div className="flex items-baseline gap-2 mb-3">
             <span className="text-[48px] font-medium">{data.averageRating ?? 0}</span>
             <span className="text-[16px] text-[#666]">{data.totalReviews} review{data.totalReviews !== 1 ? 's' : ''}</span>
           </div>
+          <h1 className="text-[30px] font-medium leading-tight mb-1">{data.name}</h1>
+          <p className="text-[16px] text-[#666]">{data.cuisine} · {data.area}</p>
         </div>
 
         {data.latestReview && (
-          <section className="mb-8 p-5 rounded border border-[#cbd5e1] bg-white">
+          <section className="mb-10 p-5 rounded border border-[#cbd5e1] bg-white">
             <p className="text-[12px] font-medium text-[#666] uppercase tracking-wider mb-2">Latest review</p>
             <p className="text-[20px] font-medium mb-2">{data.latestReview.comment}</p>
             <Star rating={data.latestReview.rating} />
@@ -107,7 +106,7 @@ export default function RestaurantPage({ params }: { params: Promise<{ id: strin
         )}
 
         {!data.latestReview && data.totalReviews === 0 && (
-          <section className="p-6 rounded border border-[#cbd5e1] bg-[#f5f5f0]">
+          <section className="p-6 rounded border border-[#cbd5e1] bg-[#f5f5f0] mb-10">
             <p className="text-[16px] text-[#666] mb-4">No reviews yet. Be the first to share your experience.</p>
             <Link href={`/review/${data.id}`} className="text-sm font-medium text-[#d97706] hover:text-[#b45309]">
               Write a review &rarr;
