@@ -37,6 +37,7 @@ export async function GET(
   const olderReviews = totalReviews > 0 ? reviews.slice(1) : [];
 
   return NextResponse.json({
+    id: restaurant[0].id,
     name: restaurant[0].name,
     cuisine: restaurant[0].cuisine,
     area: restaurant[0].area,

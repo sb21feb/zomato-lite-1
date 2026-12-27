@@ -89,7 +89,7 @@ export default function RestaurantPage({ params }: { params: Promise<{ id: strin
             <p className="text-[12px] font-medium text-[#666] uppercase tracking-wider mb-2">Latest review</p>
             <p className="text-[20px] font-medium mb-2">{data.latestReview.comment}</p>
             <Star rating={data.latestReview.rating} />
-            <p className="text-[13px] text-[#94a3b8] mt-2">{formatDate(data.latestReview.created_at)}</p>
+            <p className="text-[13px] text-[#94a3b8] mt-2">{formatDate(data.latestReview.createdAt)}</p>
           </section>
         )}
 
@@ -100,7 +100,7 @@ export default function RestaurantPage({ params }: { params: Promise<{ id: strin
               <div key={review.id} className="p-4 rounded border border-[#cbd5e1] bg-white mb-3">
                 <p className="text-[16px] mb-2">{review.comment}</p>
                 <Star rating={review.rating} />
-                <p className="text-[13px] text-[#94a3b8] mt-1">{formatDate(review.created_at)}</p>
+                <p className="text-[13px] text-[#94a3b8] mt-1">{formatDate(review.createdAt)}</p>
               </div>
             ))}
           </section>
