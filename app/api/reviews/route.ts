@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const { restaurantId, rating, comment } = body;
 
   // 1. rating must be a whole number between 1 and 5
-  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+  if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5) {
     return NextResponse.json(
       { error: 'Rating must be a whole number between 1 and 5.' },
       { status: 400 }
